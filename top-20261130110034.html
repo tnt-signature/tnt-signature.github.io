@@ -4,13 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>T&amp;T SIGNATURE</title>
-<meta name="description" content="T&amp;T SIGNATURE">
-<meta property="og:type" content="website">
-<meta property="og:title" content="T&amp;T SIGNATURE">
-<meta property="og:description" content="T&amp;T SIGNATURE">
-<meta property="og:url" content="https://tnt-signature.github.io/signature.html">
-<meta property="og:site_name" content="T&amp;T SIGNATURE">
-<meta name="twitter:card" content="summary">
 </head>
 <body style="margin:0"><title>T&amp;T SIGNATURE</title>
 <link rel="preload" as="image" fetchpriority="high" href="img/binw-9de5b69389.jpg">
@@ -1816,7 +1809,7 @@ var ZH = {
   "独自開発技術で汚れを浮かせすみずみまで洗浄":"獨家技術帶走髒污，洗淨每一處",
   "天然・植物由来成分100%":"100%天然植物來源成分",
   "デリケートゾーンに優しい弱酸性":"對私密處溫和的弱酸性",
-  "お宮まいり 月室美容液":"產後祈福 月室精華液",
+  "お宮まいり 膣ケア美容液":"產後祈福 私密處保養精華液",
   "全身を若返らせる膣用美容液":"讓全身回春的陰道精華液",
   "日本から取り寄せている、膣用の美容液。":"自日本引進的私密處專用精華液。",
   "1箱 2ml × 10本":"1盒 2ml × 10支",
@@ -1831,7 +1824,7 @@ var ZH = {
   "選ばれし":"脫穎而出",
   "ホホバエッセンスの秘密":"荷荷芭精華的秘密",
   "ホホバエッセンスの使い方":"荷荷芭精華的使用方法",
-  "月室美容液の秘密":"月室精華液的秘密",
+  "膣ケア美容液の秘密":"私密處保養精華液的秘密",
   "準備中":"準備中",
   "台湾GUMI茶":"台灣果蜜茶",   /* 中国語版での名前（2026-09-18 まるちゃん指定） */
   "小さな命と出会って生まれた、":"與小小生命相遇而生，",
@@ -2182,23 +2175,9 @@ var DATA = {
         body:"",
         note:"" },
 
-      { id:"tsukimuro",
-        nm:"お宮まいり 月室美容液", nm_zh:"【中文名 未定】お宮まいり 月室",
-        sub:"全身を若返らせる膣用美容液",   /* 量の代わりに一言（2026-09-07 まるちゃん） */
-        one:"日本から取り寄せている、膣用の美容液。",
-        now:2500, was:null,
-        /* 日本円の値段は「元」を付けずそのまま出す＝文字のまま入れる欄を使う（2026-09-07 まるちゃん） */
-        was_txt:"¥11,000", lb_was:"日本価格",
-        bodyLeft:true,   /* 説明が長いので左そろえ（2026-09-07 まるちゃん） */
-        pic2:"tsukimuro2",   /* 詳しい画面だけ、1枚目の右にもう1枚（2026-09-07 まるちゃん） */
-        /* 読みもののリンク（2026-09-07 まるちゃん）。飛び先はあとで教わる＝
-           url が空の間はリンクを出さない（壊れない） */
-        secret:{ t:"月室美容液の秘密",
-                 url:"https://ttsuperzuco.github.io/tt-price/omiyabiyouekiJP.html",
-                 url_zh:"https://ttsuperzuco.github.io/tt-price/omiyabiyouekiCH.html" },   /* 2026-09-07 まるちゃんが名前を指定 */
-        tags:[],
-        body:"膣内を健康に保つ常在菌である、ラクトバチルス乳酸菌1,000億個相当を配合。\n\nさらに、NMN、プラセンタエキスなどの若返り美容成分を、皮膚の約42倍の吸収率を持つ膣へと届ける全身美容です。",
-        note:"" },
+      /* ★2026-11-30 まるちゃん：社長の意向で「お宮まいり 膣ケア美容液」（id tsukimuro・2,500元）の販売を取り下げ、一覧から外した。
+         また売る時は 商品ページ_本体.html.bak_2026-11-30_膣ケア美容液取り下げまえ の同じ商品の囲みをここへ戻して 本物へ出す.py。
+         VIOキャンペーンの特典（購入証明書）はそのまま＝まるちゃん「１だけやる」。 */
 
       { id:"muladhara",
         nm:"Muladhara（ムーラダーラ）", nm_zh:"【中文名 未定】Muladhara",
@@ -4820,4 +4799,16 @@ function ttResumeSave(){
 })();
 </script>
 
+<script>
+(function(){
+  function tomeru(){
+    var b = document.querySelectorAll("[data-go]");
+    for (var i = 0; i < b.length; i++){
+      b[i].onclick = function(e){ if (e && e.preventDefault) e.preventDefault(); };
+    }
+  }
+  tomeru();
+  setTimeout(tomeru, 1500);
+})();
+</script>
 </body></html>
