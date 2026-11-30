@@ -4,15 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>T&amp;T SIGNATURE</title>
-<meta name="description" content="T&amp;T SIGNATURE">
-<meta property="og:type" content="website">
-<meta property="og:title" content="T&amp;T SIGNATURE">
-<meta property="og:description" content="T&amp;T SIGNATURE">
-<meta property="og:url" content="https://tnt-signature.github.io/signature.html">
-<meta property="og:site_name" content="T&amp;T SIGNATURE">
-<meta name="twitter:card" content="summary">
 </head>
-<body style="margin:0"><title>T&amp;T SIGNATURE</title>
+<body style="margin:0">
+<script>window.__FILM_ONLY__=true;</script><title>T&amp;T SIGNATURE</title>
 <link rel="preload" as="image" fetchpriority="high" href="img/binw-9de5b69389.jpg">
 <link rel="preload" as="image" fetchpriority="high" href="img/binb-232f84d6c1.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:ital,wght@1,400;1,500;1,600&family=Shippori+Mincho:wght@400;500;600&family=Noto+Serif+JP:wght@200;300;500;600&display=swap">
@@ -1443,6 +1437,22 @@ body.dark .todoline{color:#a2947f}
   margin:16px 0 0;border:1px dashed #c9b48c;border-radius:14px;
   background:#fffaf0;padding:13px 16px;font-size:12.5px;color:#8a7444;line-height:1.8;
 }
+
+/* ★見せる用：下の見出しとボタンを隠して、上の映像だけにする */
+.homelower{display:none !important}
+#viewHome{justify-content:center}
+/* ★映像だけの版は「正方形のまま、いちばん大きく」出す（2026-09-02 まるちゃん）。
+   スマホ用の写真は正方形なので、入れ物の四角ぜんぶを写真で埋める。
+   パソコンでは高さいっぱいの正方形になり、左右に黒い余白ができる。 */
+html,body{background:#000}
+.wrap{max-width:none;padding:0;min-height:100dvh;
+      display:flex;align-items:center;justify-content:center}
+#viewHome{flex:none;width:min(100vw,100dvh)}
+.hero{width:100%;margin-left:0;margin-right:0;aspect-ratio:1/1}
+@media (min-width:780px){ .hero{aspect-ratio:1/1} }
+/* ★正方形の写真を使うので、字の置き方もスマホと同じ右そろえにする（2026-09-10） */
+.cap .ja4{align-items:flex-end}
+.cap .side{align-self:flex-end;align-items:flex-end}
 </style>
 <div class="wrap">
   <!-- 日本語のお客様向けのページなので、中国語は付けない（2026-09-02 まるちゃん） -->
@@ -1777,6 +1787,7 @@ var ZH = {
   "VIO専用泡ソープ ＋ VIO保湿美容オイル":"私密處專用泡沫皂 ＋ 私密處保濕美容油",
   "VIO保湿美容オイル ＋ Muladhara":"私密處保濕美容油 ＋ Muladhara",
   "VIOオイル＋ムーラダーラ":"私密處美容油＋Muladhara",
+  "オイル＋ムーラダーラ":"美容油＋Muladhara",
   "オイルとムーラダーラを、まとめてお得に。":"美容油與Muladhara，一次購入更划算。",
   "4つのこだわり成分で、デリケートゾーンをやさしくうるおす":"4大嚴選成分，溫柔滋潤私密處",
   "骨盤底筋をほぐしながら血行を促進する女性のマッサージツールです。":"一邊放鬆骨盆底肌、一邊促進血液循環的女性按摩工具。",
@@ -2203,10 +2214,13 @@ var DATA = {
 
       /* ★「まとめてお得」の文字の行をやめて、ふつうの商品のマスにした（2026-09-07 まるちゃん）。
          並びはいちばん最後＝月室・ムーラダーラの下。 */
-      { id:"oil_mula", wide:true,
+      /* ★2026-11-30 まるちゃん「下のとならべたら？」＝膣ケア美容液を外してムーラダーラが1つだけの段になったので、
+         このセットを横幅いっぱいでなく半分の幅にして、ムーラダーラの右に並べた（前は wide:true）。 */
+      { id:"oil_mula",
         nm:"VIO保湿美容オイル ＋ Muladhara",
         nm_zh:"【中文名 未定】VIO保湿美容オイル＋Muladhara",
         nm_btn:"VIOオイル＋ムーラダーラ",
+        nm_list:"オイル＋ムーラダーラ",   /* 半分の幅にしたので一覧だけ短い名前（長い名前は切れた・2026-11-30） */
         sub:"まとめてお得なセット",
         one:"オイルとムーラダーラを、まとめてお得に。",
         now:4300, was:4500,          /* 単品で買うと 1,600＋2,900＝4,500元 */
@@ -4805,5 +4819,6 @@ function ttResumeSave(){
   }catch(e){}
 })();
 </script>
+
 
 </body></html>
