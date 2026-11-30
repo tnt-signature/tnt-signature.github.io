@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>T&amp;T SIGNATURE</title>
 </head>
-<body style="margin:0"><title>T&amp;T SIGNATURE</title>
+<body style="margin:0">
+<script>window.__FILM_ONLY__=true;</script><title>T&amp;T SIGNATURE</title>
 <link rel="preload" as="image" fetchpriority="high" href="img/binw-9de5b69389.jpg">
 <link rel="preload" as="image" fetchpriority="high" href="img/binb-232f84d6c1.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:ital,wght@1,400;1,500;1,600&family=Shippori+Mincho:wght@400;500;600&family=Noto+Serif+JP:wght@200;300;500;600&display=swap">
@@ -1436,6 +1437,22 @@ body.dark .todoline{color:#a2947f}
   margin:16px 0 0;border:1px dashed #c9b48c;border-radius:14px;
   background:#fffaf0;padding:13px 16px;font-size:12.5px;color:#8a7444;line-height:1.8;
 }
+
+/* ★見せる用：下の見出しとボタンを隠して、上の映像だけにする */
+.homelower{display:none !important}
+#viewHome{justify-content:center}
+/* ★映像だけの版は「正方形のまま、いちばん大きく」出す（2026-09-02 まるちゃん）。
+   スマホ用の写真は正方形なので、入れ物の四角ぜんぶを写真で埋める。
+   パソコンでは高さいっぱいの正方形になり、左右に黒い余白ができる。 */
+html,body{background:#000}
+.wrap{max-width:none;padding:0;min-height:100dvh;
+      display:flex;align-items:center;justify-content:center}
+#viewHome{flex:none;width:min(100vw,100dvh)}
+.hero{width:100%;margin-left:0;margin-right:0;aspect-ratio:1/1}
+@media (min-width:780px){ .hero{aspect-ratio:1/1} }
+/* ★正方形の写真を使うので、字の置き方もスマホと同じ右そろえにする（2026-09-10） */
+.cap .ja4{align-items:flex-end}
+.cap .side{align-self:flex-end;align-items:flex-end}
 </style>
 <div class="wrap">
   <!-- 日本語のお客様向けのページなので、中国語は付けない（2026-09-02 まるちゃん） -->
@@ -2175,23 +2192,9 @@ var DATA = {
         body:"",
         note:"" },
 
-      { id:"tsukimuro",
-        nm:"お宮まいり 膣ケア美容液", nm_zh:"產後祈福 私密處保養精華液",
-        sub:"全身を若返らせる膣用美容液",   /* 量の代わりに一言（2026-09-07 まるちゃん） */
-        one:"日本から取り寄せている、膣用の美容液。",
-        now:2500, was:null,
-        /* 日本円の値段は「元」を付けずそのまま出す＝文字のまま入れる欄を使う（2026-09-07 まるちゃん） */
-        was_txt:"¥11,000", lb_was:"日本価格",
-        bodyLeft:true,   /* 説明が長いので左そろえ（2026-09-07 まるちゃん） */
-        pic2:"tsukimuro2",   /* 詳しい画面だけ、1枚目の右にもう1枚（2026-09-07 まるちゃん） */
-        /* 読みもののリンク（2026-09-07 まるちゃん）。飛び先はあとで教わる＝
-           url が空の間はリンクを出さない（壊れない） */
-        secret:{ t:"膣ケア美容液の秘密",
-                 url:"https://ttsuperzuco.github.io/tt-price/omiyabiyouekiJP.html",
-                 url_zh:"https://ttsuperzuco.github.io/tt-price/omiyabiyouekiCH.html" },   /* 2026-09-07 まるちゃんが名前を指定 */
-        tags:[],
-        body:"膣内を健康に保つ常在菌である、ラクトバチルス乳酸菌1,000億個相当を配合。\n\nさらに、NMN、プラセンタエキスなどの若返り美容成分を、皮膚の約42倍の吸収率を持つ膣へと届ける全身美容です。",
-        note:"" },
+      /* ★2026-11-30 まるちゃん：社長の意向で「お宮まいり 膣ケア美容液」（id tsukimuro・2,500元）の販売を取り下げ、一覧から外した。
+         また売る時は 商品ページ_本体.html.bak_2026-11-30_膣ケア美容液取り下げまえ の同じ商品の囲みをここへ戻して 本物へ出す.py。
+         VIOキャンペーンの特典（購入証明書）はそのまま＝まるちゃん「１だけやる」。 */
 
       { id:"muladhara",
         nm:"Muladhara（ムーラダーラ）", nm_zh:"【中文名 未定】Muladhara",
@@ -2210,10 +2213,13 @@ var DATA = {
 
       /* ★「まとめてお得」の文字の行をやめて、ふつうの商品のマスにした（2026-09-07 まるちゃん）。
          並びはいちばん最後＝月室・ムーラダーラの下。 */
-      { id:"oil_mula", wide:true,
+      /* ★2026-11-30 まるちゃん「下のとならべたら？」＝膣ケア美容液を外してムーラダーラが1つだけの段になったので、
+         このセットを横幅いっぱいでなく半分の幅にして、ムーラダーラの右に並べた（前は wide:true）。 */
+      { id:"oil_mula",
         nm:"VIO保湿美容オイル ＋ Muladhara",
         nm_zh:"【中文名 未定】VIO保湿美容オイル＋Muladhara",
         nm_btn:"VIOオイル＋ムーラダーラ",
+        nm_list:"VIOオイル＋ムーラダーラ",   /* 半分の幅にしたので一覧だけ短い名前（長い名前は切れた・2026-11-30） */
         sub:"まとめてお得なセット",
         one:"オイルとムーラダーラを、まとめてお得に。",
         now:4300, was:4500,          /* 単品で買うと 1,600＋2,900＝4,500元 */
@@ -4813,16 +4819,5 @@ function ttResumeSave(){
 })();
 </script>
 
-<script>
-(function(){
-  function tomeru(){
-    var b = document.querySelectorAll("[data-go]");
-    for (var i = 0; i < b.length; i++){
-      b[i].onclick = function(e){ if (e && e.preventDefault) e.preventDefault(); };
-    }
-  }
-  tomeru();
-  setTimeout(tomeru, 1500);
-})();
-</script>
+
 </body></html>
