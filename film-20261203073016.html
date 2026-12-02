@@ -1,18 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>T&amp;T SIGNATURE</title>
-<meta name="description" content="T&amp;T SIGNATURE">
-<meta property="og:type" content="website">
-<meta property="og:title" content="T&amp;T SIGNATURE">
-<meta property="og:description" content="T&amp;T SIGNATURE">
-<meta property="og:url" content="https://tnt-signature.github.io/signaturech.html">
-<meta property="og:site_name" content="T&amp;T SIGNATURE">
-<meta name="twitter:card" content="summary">
 </head>
-<body style="margin:0"><title>T&amp;T SIGNATURE</title>
+<body style="margin:0">
+<script>window.__FILM_ONLY__=true;</script><title>T&amp;T SIGNATURE</title>
 <link rel="preload" as="image" fetchpriority="high" href="img/binw-632b036623.jpg">
 <link rel="preload" as="image" fetchpriority="high" href="img/binb-57d19e51fc.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:ital,wght@1,400;1,500;1,600&family=Shippori+Mincho:wght@400;500;600&family=Noto+Serif+JP:wght@200;300;500;600&display=swap">
@@ -1104,6 +1098,31 @@ body.dark .spcode .cp{
 }
 body.dark .spcode .cp:active{background:rgba(201,171,115,.18)}
 body.dark .spcode .cp.done{background:rgba(201,171,115,.9);color:#0f333d}
+/* ★2026-12-02 まるちゃん：インスタ広告から入って最初に開いた画面（名前・赤い札・小さな瓶・値段＋白い札の中にコードとボタン） */
+body.dark #adHero{text-align:center;padding:4px 0 0}
+body.dark .adh-nm{font-size:27px;font-weight:700;color:#fff;letter-spacing:.04em;line-height:1.3}
+body.dark .adh-badge{display:inline-block;margin:12px auto 0;background:#d21c2d;border:3px solid #ffe196;border-radius:14px;
+  padding:8px 18px 10px;color:#fff;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body.dark .adh-badge .a1{font-size:17px;color:#ffe196;letter-spacing:.04em}
+body.dark .adh-badge .a2{font-size:25px;line-height:1.35;letter-spacing:.04em}
+body.dark .adh-badge .a3{font-size:21px}
+body.dark .adh-badge .a3 b{font-size:33px;color:#ffe196}
+body.dark .adh-pic{display:block;height:140px;width:auto;margin:16px auto 4px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+body.dark .adh-pr{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+body.dark .adh-pr .o{font-size:19px;color:#bcd2d6;text-decoration:line-through}
+body.dark .adh-pr .ar{font-size:20px;color:#ecd08c}
+body.dark .adh-pr .n{font-size:46px;font-weight:900;color:#ecd08c;line-height:1.1}
+body.dark .igcard{background:#fdf8ef;border-radius:18px;margin:18px 0 0;padding:18px 14px 16px;text-align:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.3)}
+body.dark .igcard .igt{font-size:16px;font-weight:700;color:#3a2f22;margin:0 0 10px}
+body.dark .igcard .spcode{align-items:center;margin:0 0 14px;border:3px dashed #c9a24f;border-radius:12px;background:#fff;padding:8px}
+body.dark .igcard .spcode .v{border:0;background:none;color:#123f4b;font-family:Arial,Helvetica,sans-serif;
+  font-size:28px;font-weight:900;letter-spacing:.06em;padding:6px 4px}
+body.dark .igcard .spcode .cp{background:#123f4b;color:#fff;border:0;border-radius:10px;font-size:17px;padding:10px 16px}
+body.dark .igcard .spcode .cp.done{background:#2d7c8e;color:#fff}
+body.dark .igcard .buys{margin:0}
+body.dark .igcard .buy{background:linear-gradient(to bottom,#ff7a3d,#ee4d2d);color:#fff;border:0;border-radius:14px;
+  font-size:20px;font-weight:900;letter-spacing:.06em;box-shadow:0 5px 0 #b73519;padding:16px 10px}
 body.dark .spgttl{
   /* ★2026-09-13 まるちゃん：字は上の説明と同じだけ大きく（12.5→14px）。
      上の「蝦皮の購入ページへ」のボタンにくっつきすぎていたので、上に十分な空きを入れる。 */
@@ -1443,6 +1462,22 @@ body.dark .todoline{color:#a2947f}
   margin:16px 0 0;border:1px dashed #c9b48c;border-radius:14px;
   background:#fffaf0;padding:13px 16px;font-size:12.5px;color:#8a7444;line-height:1.8;
 }
+
+/* ★見せる用：下の見出しとボタンを隠して、上の映像だけにする */
+.homelower{display:none !important}
+#viewHome{justify-content:center}
+/* ★映像だけの版は「正方形のまま、いちばん大きく」出す（2026-09-02 まるちゃん）。
+   スマホ用の写真は正方形なので、入れ物の四角ぜんぶを写真で埋める。
+   パソコンでは高さいっぱいの正方形になり、左右に黒い余白ができる。 */
+html,body{background:#000}
+.wrap{max-width:none;padding:0;min-height:100dvh;
+      display:flex;align-items:center;justify-content:center}
+#viewHome{flex:none;width:min(100vw,100dvh)}
+.hero{width:100%;margin-left:0;margin-right:0;aspect-ratio:1/1}
+@media (min-width:780px){ .hero{aspect-ratio:1/1} }
+/* ★正方形の写真を使うので、字の置き方もスマホと同じ右そろえにする（2026-09-10） */
+.cap .ja4{align-items:flex-end}
+.cap .side{align-self:flex-end;align-items:flex-end}
 </style>
 <div class="wrap">
   <!-- 日本語のお客様向けのページなので、中国語は付けない（2026-09-02 まるちゃん） -->
@@ -1608,8 +1643,12 @@ body.dark .todoline{color:#a2947f}
 
     <!-- ═ 画面2-3＝蝦皮の割引コード（2026-09-13 まるちゃん）
          「蝦皮で購入する」を押すと、まずこの画面でコードをお渡しする ═ -->
+    <!-- ═ インスタ広告から来た人の最初の画面の上の部分（2026-12-02 まるちゃん「ここでは No.31の蝦皮特別割引コード！
+         みたいなシンプルなところにしたい」）＝名前・赤い札・小さな瓶・値段だけ。説明はリールでしているので出さない ═ -->
+    <div id="adHero" style="display:none"></div>
+
     <div id="stepCode" style="display:none">
-      <div class="stepttl spbig">蝦皮でのご購入</div>
+      <div class="stepttl spbig" id="stepCodeTtl">蝦皮でのご購入</div>
       <div id="netCoupon"></div>
     </div>
 
@@ -1659,7 +1698,7 @@ body.dark .todoline{color:#a2947f}
      ・「朋友」は永久に使わない（まるちゃん厳命2026-09-02）
      ・VIOは女性向けなので 私密處
      ・リンクは中国語版があるものに差し替える                                    */
-var LANG = "zh";
+var LANG = "ja";
 function isZH(){ return LANG === "zh"; }
 
 var ZH = {
@@ -1977,7 +2016,7 @@ function lbNow(it){
   return (l === '当店LINE会員価格') ? memberLabel() : l;
 }
 /* 割引コードの入れ方＝蝦皮の公式の案内にある4つの手順を2×2に並べた1枚 */
-var IMG_SHOPEE_GUIDE = "img/spguide-030f9fdada.jpg";
+var IMG_SHOPEE_GUIDE = "img/spguide-cbd11314e8.jpg";
 
 /* ★お支払いの「行き先」＝お店のQRコードの中身（読み取ると出てくる http… の文字）。
    押すとそのお支払いのアプリが直接ひらくので、カメラでQRを写す必要がない
@@ -2004,7 +2043,7 @@ var BANK = { bank:"中國信託銀行", code:"822", number:"347540289303", holde
    （お店からの返信を待たない＝その場でお支払いに進める）。
    文はお店の決まりの1か所（お支払い案内文.py）から、このページを作る時に写している。
    ★金額の所は差し込み口のままなので、送る時に本当の合計へ差し替える。 */
-var PAYTEXT = {"linepay": "感謝您的訂購！應付金額如下😊\n\n【〔金額〕元】\n\n▼LINE Pay 付款連結\nhttps://bit.ly/TTLinePay\n\n①請點開上方連結，輸入應付金額完成付款\n\n②完成後，請傳送付款完成的截圖給我們", "jkopay": "感謝您的訂購！應付金額如下😊\n\n【〔金額〕元】\n\n▼街口支付 付款連結\nhttps://bit.ly/TTJkoPay\n\n①請點開上方連結，輸入應付金額完成付款\n\n②完成後，請傳送付款完成的截圖給我們", "bank": "感謝您的訂購！應付金額如下😊\n\n【〔金額〕元】\n\n▼匯款帳號\n中國信託銀行／銀行代號 822／帳號 347540289303\n\n①請將應付金額匯至上方帳戶\n\n②完成後，請傳送付款完成的截圖，或告知我們您匯款帳號的末五碼"};
+var PAYTEXT = {"linepay": "ご注文ありがとうございます！お支払い金額は次の通りです😊\n\n【〔金額〕元】\n\n▼LINE Payのお支払リンク\nhttps://bit.ly/TTLinePay\n\n①上のリンクを開き、お支払い金額をご入力のうえ、決済をお願いいたします\n\n②完了後、支払い完了のスクショを送ってください", "jkopay": "ご注文ありがとうございます！お支払い金額は次の通りです😊\n\n【〔金額〕元】\n\n▼街口支付のお支払リンク\nhttps://bit.ly/TTJkoPay\n\n①上のリンクを開き、お支払い金額をご入力のうえ、決済をお願いいたします\n\n②完了後、支払い完了のスクショを送ってください", "bank": "ご注文ありがとうございます！お支払い金額は次の通りです😊\n\n【〔金額〕元】\n\n▼お振込先\n中國信託銀行／銀行代號 822／口座番号 347540289303\n\n①上のお振込先に、お支払い金額をお振込みください\n\n②完了後、支払い完了のスクショ又は、お振込み口座番号の下5桁をお知らせください"};
 var PAYKANE = "〔金額〕";
 
 var PAYWAYS = [
@@ -3911,6 +3950,7 @@ function ttScrFlush(){
   var sec = Math.floor(TT_SCR.ms / 1000);
   if (sec >= 1){
     TT_SCR.ms -= sec * 1000;
+    TT_SCR.sent = (TT_SCR.sent || 0) + sec;
     var k = TT_SCR.key, ev;
     if (k === 'h') ev = 'f' + sec + '.' + (TT_SCR.max || 0) + '.' + (TT_SCR.loops || 0);   /* f＝場面を10に分けた新しい番号 */
     else if (k.charAt(0) === 't') ev = k + '.' + sec;
@@ -3946,6 +3986,21 @@ document.addEventListener('visibilitychange', function(){
 /* 閉じる時は、LINEの番号を待たずに送り始める（待っていると送れないまま消える） */
 window.addEventListener('pagehide', function(){ ttScrFlush(); ttScrPause(); ttTrackReady(); });
 setInterval(function(){ if (TT_SCR && TT_SCR.since) ttScrFlush(); }, 30000);
+/* ★2026-12-03 まるちゃん「1秒ごとにおくれないの？」→①：30秒より前に閉じた人の秒数が分からない（記録が0秒）ため、
+   その画面を見始めてから 3・5・10・20秒 の所でも送る。窓口がパンクしないよう、1回の来店で増やすのは合わせて4回まで
+   （1秒ごとに送ると注文の知らせまで遅れるため）。送るのは前回からの増えた秒数なので、ショップ履歴の足し算はそのまま。 */
+var TT_MARKS = [3, 5, 10, 20], TT_MARK_LEFT = 4;
+setInterval(function(){
+  if (!TT_MARK_LEFT || !TT_SCR || !TT_SCR.since) return;
+  var mi = TT_SCR.mi || 0;
+  if (mi >= TT_MARKS.length) return;
+  var cur = (TT_SCR.sent || 0) + Math.floor((TT_SCR.ms + ttNow() - TT_SCR.since) / 1000);
+  if (cur >= TT_MARKS[mi]){
+    while (mi < TT_MARKS.length && cur >= TT_MARKS[mi]) mi++;
+    TT_SCR.mi = mi; TT_MARK_LEFT--;
+    ttScrFlush();
+  }
+}, 1000);
 
 /* ★お店のトークから開いた時は、押した瞬間に注文を送る（2026-09-17 まるちゃん決定）。
    LINEの「専用ページ」の仕組み（LIFF）を使う。登録＝LINE Developers のプロバイダー「T&T SIGNATURE」→
@@ -4183,15 +4238,36 @@ function drawCode(){
         /* ★2026-09-13 まるちゃん：「割引コード（150元割引）の入力方法はこちらになります。」の行は削除。
            割引額は下の「割引コードの入れ方」の説明の文に入れた。 */
         + '</div>';
-  var codeBtn = '<div class="spcode">'
+  var codeHtml = '<div class="spcode">'
         + '<span class="v">' + SHOPEE_CODE + '</span>'
         + '<button class="cp" type="button">' + Z('コピー') + '</button>'
-        + '</div>'
-        + '<div class="buys"><a class="buy line order" href="' + shopeeOpenUrl() + '" target="_blank" rel="noopener">'
+        + '</div>';
+  var buyHtml = '<div class="buys"><a class="buy line order" href="' + shopeeOpenUrl() + '" target="_blank" rel="noopener">'
         + '<span class="t">蝦皮の購入ページへ</span></a></div>';
+  var codeBtn = codeHtml + buyHtml;
   var blk = note1 + codeBtn;
   var h = blk;
-  if (IMG_SHOPEE_GUIDE){
+  /* ★2026-12-02 まるちゃん：インスタ広告から入って最初に開いた画面は、白い札の中に
+     「① コードをコピー → ② 蝦皮へ進み、お支払いの時に入力」だけを出す（上の説明の文・下のもう一度の段は出さない）。 */
+  var adSimple = !!(IG_AD && IG_AD_LANDING && payStep === 6);
+  if (adSimple){
+    h = '<div class="igcard">'
+      + '<div class="igt">' + (isZH() ? '① 複製優惠代碼' : '① 割引コードをコピー') + '</div>'
+      + codeHtml
+      + '<div class="igt">' + (isZH() ? '② 前往蝦皮，結帳時輸入' : '② 蝦皮へ進み、お支払いの時に入力') + '</div>'
+      + buyHtml
+      + '</div>';
+  }
+  if (IMG_SHOPEE_GUIDE && adSimple){
+    h += '<div class="spgttl">' + Z('割引コードの入力方法') + '</div>'
+       + '<ol class="spsteps">'
+       + '<li>' + Z('蝦皮でNo.31を買い物かごに入れ、「去買單」を押す') + '</li>'
+       + '<li>' + Z('お支払いの画面で「賣場優惠券」の行を押す') + '</li>'
+       + '<li>' + Z('上の入力欄に割引コードを入れて「使用」、最後に「OK」を押す') + '</li>'
+       + '</ol>'
+       + '<img class="spguide" src="' + IMG_SHOPEE_GUIDE + '" alt="' + Z('割引コードの入力方法') + '">'
+       + '<div class="spfrom">' + Z('蝦皮公式の案内より') + '</div>';
+  } else if (IMG_SHOPEE_GUIDE){
     /* ★入れ方の説明（2026-09-13 まるちゃん）。値段は書き写さず、商品の値段（now）と
        割引額（SHOPEE_OFF）から出す＝蝦皮の値段＝会員価格＋割引額（2026-10-19から 990＋510＝1500元）。 */
     var spNm  = (curItem && curItem.nm) ? Z(curItem.nm) : '';
@@ -4231,9 +4307,38 @@ function drawCode(){
        + '</div>' + codeBtn + '</div>';
   }
   box.innerHTML = h;
+  /* ★2026-12-02 まるちゃん「記録を足して」：広告から来た人が割引コードをコピーしたか・蝦皮の購入ページへ進んだかを
+     ショップ履歴に残す（前はこの2つが記録されず、どこまで進んだか分からなかった）。
+     送る形＝kcp.商品.位置／kshp.商品.位置（位置 1＝上の段・2＝入れ方の説明の下の段）。 */
+  var tid = (curItem && curItem.id) ? curItem.id : '';
   var cps = box.querySelectorAll('.spcode .cp');
-  for (var ci = 0; ci < cps.length; ci++) cps[ci].onclick = function(){ copyCode(this); };
+  for (var ci = 0; ci < cps.length; ci++) cps[ci].onclick = (function(n){
+    return function(){ try { ttClick('cp', tid + '.' + n); } catch(x) {} copyCode(this); };
+  })(ci + 1);
+  var gos = box.querySelectorAll('.buys a.order');
+  for (var gi = 0; gi < gos.length; gi++) gos[gi].addEventListener('click', (function(n){
+    return function(){ try { ttClick('shp', tid + '.' + n); } catch(x) {} };
+  })(gi + 1));
   fitBuys();
+}
+
+/* ★2026-12-02 まるちゃん：インスタ広告から入って最初に開いた画面の上の部分。
+   名前・赤い札（IG広告限定プレゼント！／蝦皮特別割引コード／510元割引）・小さな瓶・値段（蝦皮の値段 ▶ 特別価格）だけ。
+   値段は書き写さず、商品の値段（now）と割引額（SHOPEE_OFF）から出す。 */
+function drawAdHero(){
+  var zh = isZH();
+  var nm = (curItem && curItem.nm) ? Z(curItem.nm) : '';
+  var now = (curItem && curItem.now != null) ? curItem.now : null;
+  document.getElementById('adHero').innerHTML =
+      '<div class="adh-nm">' + nm + '</div>'
+    + '<div class="adh-badge">'
+    +   '<div class="a1">' + (zh ? 'IG廣告限定好禮！' : 'IG広告限定プレゼント！') + '</div>'
+    +   '<div class="a2">' + (zh ? '蝦皮特別優惠代碼' : '蝦皮特別割引コード') + '</div>'
+    +   '<div class="a3">' + (zh ? ('折抵 <b>' + SHOPEE_OFF + '</b> 元') : ('<b>' + SHOPEE_OFF + '</b>元割引')) + '</div>'
+    + '</div>'
+    + (BOTTLE_T ? '<img class="adh-pic" src="' + BOTTLE_T + '" alt="">' : '')
+    + (now != null ? '<div class="adh-pr"><span class="o">' + yen(now + SHOPEE_OFF) + '</span>'
+                   + '<span class="ar">▶</span><span class="n">' + yen(now) + '</span></div>' : '');
 }
 
 /* 割引コードを写し取る。LINEの中のブラウザなど、新しいやり方が使えない所でも
@@ -4582,7 +4687,17 @@ function setStep(n){
      ③詳しい部分は今までどおり1画面ぶんに収まる大きさ（下へ送ると割引コードが出てくる）。
      ふつうの入口から来た人は今までどおり（6の上には何も足さない）。 */
   var adTop = !!(IG_AD && n === 6);
-  document.getElementById('stepItem').style.display = (n===0 || adTop) ? 'block' : 'none';
+  if (n !== 6) IG_AD_LANDING = false;
+  /* ★2026-12-02 まるちゃん「IGのリールで商品の説明はしてるから、ここでは No.31の蝦皮特別割引コード！みたいな
+     シンプルなところにしたい」：広告から入って最初に開いた画面だけ、上の詳しい画面の代わりに
+     名前・赤い札（IG広告限定プレゼント！蝦皮特別割引コード 510元割引）・小さな瓶・値段だけを出し、
+     その下にコードのコピーと蝦皮へ進むボタン、入れ方の説明を続ける（drawCode の adSimple）。
+     中を見て回って同じ画面に来た時は、10/27の形（上に詳しい画面）のまま。 */
+  var adSimple = adTop && IG_AD_LANDING;
+  document.getElementById('adHero').style.display = adSimple ? 'block' : 'none';
+  if (adSimple) drawAdHero();
+  document.getElementById('stepCodeTtl').style.display = adSimple ? 'none' : '';
+  document.getElementById('stepItem').style.display = (n===0 || (adTop && !adSimple)) ? 'block' : 'none';
   document.getElementById('buyStart').parentNode.style.display = adTop ? 'none' : '';
   /* ★2026-10-27 まるちゃん「いちばんうえのもどるはいらないし、とっぷでしょ？そこのくうはくつめて」：
      広告から来た人にはここが一番上の画面なので「← 前へ戻る」の並びごと出さない（その分の空白も消える） */
@@ -4591,9 +4706,9 @@ function setStep(n){
   document.getElementById('backRow').style.display = (adTop && IG_AD_LANDING) ? 'none' : '';
   /* 上の詳しい部分と「蝦皮でのご購入」の間に余白と細い線（値段の下の線と同じ色）を入れる＝くっついて見えないように */
   var sc = document.getElementById('stepCode');
-  sc.style.marginTop  = adTop ? '30px' : '';
-  sc.style.paddingTop = adTop ? '26px' : '';
-  sc.style.borderTop  = adTop ? '1px solid rgba(201,171,115,.28)' : '';   /* 説明の上の線（body.dark .dbody）と同じ色 */
+  sc.style.marginTop  = (adTop && !adSimple) ? '30px' : '';
+  sc.style.paddingTop = (adTop && !adSimple) ? '26px' : '';
+  sc.style.borderTop  = (adTop && !adSimple) ? '1px solid rgba(201,171,115,.28)' : '';   /* 説明の上の線（body.dark .dbody）と同じ色 */
   /* flex＝左に写真・右に名前と金額を横に並べる（block だと写真が上に乗ってしまう）
      ★ご確認の画面（4）では出さない。下のご注文内容の枠に同じことが全部書いてあるので、
        写真と名前をもう一度出すと同じ話が二度になり、1画面に収まらない（2026-09-06 まるちゃん） */
@@ -4809,5 +4924,6 @@ function ttResumeSave(){
   }catch(e){}
 })();
 </script>
+
 
 </body></html>
