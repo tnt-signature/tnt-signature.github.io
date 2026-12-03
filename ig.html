@@ -46,12 +46,13 @@
   function send(ev){ if (dbg || !base) return; var u = base + encodeURIComponent(ev);
     try{ if (navigator.sendBeacon && navigator.sendBeacon(u)) return; }catch(e){}
     try{ fetch(u, { mode:'no-cors', cache:'no-store', keepalive:true }).catch(function(){}); }catch(e){} }
-  ['open', 'i_jojoba_no31', 's6'].forEach(send);
+  /* ★2026-12-03 2回目：送り方を変えても、別々の4つ（開いた・商品・画面・蝦皮へ進んだ）のうちいくつかが、蝦皮のアプリへ
+     切り替わる瞬間に落ちていた（12:29の人）。→ 1つにまとめて送る（igj.商品）。ショップ履歴が4つに戻して数える。 */
   go.addEventListener('click', function(){ send('kshp.jojoba_no31.3'); });
   /* ★2026-12-03 まるちゃん「自動にして公開」：まるちゃんのスマホで、インスタの中から自動で移っても蝦皮のアプリが開いた
      （test-auto.html で確認）。記録を送って、すぐ自動で蝦皮へ移る（Android はアプリ指名・iPhone は https）。
      移れなかった時のために、この1枚（ボタン）はそのまま残す。 */
-  send('kshp.jojoba_no31.3');
+  send('igj.jojoba_no31');
   setTimeout(function(){ try { location.replace(go.href); } catch(e){ location.href = go.href; } }, 50);
 })();
 </script>
@@ -80,7 +81,7 @@
    こうすると、スマホに古い画面が残っていても必ず新しい画面が出る。 */
 (function(){
   if (window.__ttExt) return;
-  var here = '20261203114436';
+  var here = '20261203125537';
   /* ★2026-09-18：専用ページ（LIFF）から来た時は、住所の後ろ（?以降・#以降）をそのまま持って移る。
      LINEがログインの証をそこに付けて来るので、捨てると中身のページがログインをやり直し、
      「ログイン→入口→中身→ログイン…」と0.5秒ごとに回り続けた（まるちゃんのスマホで発生）。 */
@@ -108,6 +109,6 @@
   setTimeout(function(){ once(here); }, 4000);
 })();
 </script>
-<noscript><a href="page-20261203114436.html">開く</a></noscript>
+<noscript><a href="page-20261203125537.html">開く</a></noscript>
 </body>
 </html>
