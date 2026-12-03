@@ -4879,6 +4879,17 @@ function ttResumeSave(){
     IG_AD_LANDING = true;
     setStep(6);
     setTimeout(function(){ try{ fitAll(); }catch(e){} }, 50);
+    /* ★2026-12-03 まるちゃん「ほんの0.1秒だけ今のページをはさんだら記録とれる？広告変える必要なくない？」：
+       コードが無い時（蝦皮の値引きで990元）は、広告から来た人の記録（開いた）を送ってすぐ蝦皮の商品ページへ移る。
+       広告の行き先は今のまま（igch.html?ig=名札）。記録＝「蝦皮の購入ページへ進んだ」（位置3＝自動で移った）。
+       location.replace にしたので、蝦皮で「戻る」を押してもこのページに戻らずインスタへ戻る（行ったり来たりしない）。
+       移れなかった時のために、画面は「コード入力不要＋蝦皮へ」のまま残す。 */
+    if (!SHOPEE_CODE){
+      setTimeout(function(){
+        try { ttTrackReady(); ttSend('kshp.' + IG_AD_ITEM + '.3'); } catch(e){}
+        setTimeout(function(){ var u = shopeeUrl(); if (u) { try { location.replace(u); } catch(e){ location.href = u; } } }, 300);
+      }, 100);
+    }
     /* 始まりの映像を飛ばしたので、あとで「前へ戻る」でトップへ戻った時に映像を始める（1回だけ） */
     var _shI = show, filmStartedI = false;
     show = function(w){
