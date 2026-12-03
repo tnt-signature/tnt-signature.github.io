@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="T&amp;T SIGNATURE">
 <meta property="og:description" content="T&amp;T SIGNATURE">
-<meta property="og:url" content="https://tnt-signature.github.io/signaturech.html">
+<meta property="og:url" content="https://tnt-signature.github.io/signature.html">
 <meta property="og:site_name" content="T&amp;T SIGNATURE">
 <meta name="twitter:card" content="summary">
 </head>
@@ -1688,7 +1688,7 @@ body.dark .todoline{color:#a2947f}
      ・「朋友」は永久に使わない（まるちゃん厳命2026-09-02）
      ・VIOは女性向けなので 私密處
      ・リンクは中国語版があるものに差し替える                                    */
-var LANG = "zh";
+var LANG = "ja";
 function isZH(){ return LANG === "zh"; }
 
 var ZH = {
@@ -1980,7 +1980,10 @@ var SHOPEE = "";   /* ★2026-09-14 まるちゃん：郵送で送れるのは�
    1,500 × 0.66 ＝ 990元（会員価格ぴったり）＝ 510元引き。
    ★27日に線（1,320元）を付けたら、6.6折だと 1,320×0.66＝871元 になって安すぎるので、
      その時は 7.5折の TAKY0025（330元引き）へ戻すこと。この2行を書き換えて出し直す。 */
-var SHOPEE_CODE = "TAKY0034";
+/* ★2026-12-03 まるちゃん「180日で設定」：蝦皮の「我的折扣活動」で No.31 を 1,500→990元（共3瓶 3,000→1,980元）に
+   値引きした（2026-12-03 09:00〜2027-05-31 10:00）。値引きと重ならないよう 6.6折コード TAKY0034 は同日 08:56 に終了。
+   → コードの案内は出さない（SHOPEE_CODE を空）。SHOPEE_OFF は「蝦皮の元の値段＝990＋510＝1,500」の表示に使うので残す。 */
+var SHOPEE_CODE = "";
 var SHOPEE_OFF  = 510;
 
 /* ★2026-10-26 まるちゃん決定：インスタの広告から来た人の入口（ig.html＝日本語／igch.html＝中国語）。
@@ -2006,7 +2009,7 @@ function lbNow(it){
   return (l === '当店LINE会員価格') ? memberLabel() : l;
 }
 /* 割引コードの入れ方＝蝦皮の公式の案内にある4つの手順を2×2に並べた1枚 */
-var IMG_SHOPEE_GUIDE = "img/spguide-030f9fdada.jpg";
+var IMG_SHOPEE_GUIDE = "img/spguide-cbd11314e8.jpg";
 
 /* ★お支払いの「行き先」＝お店のQRコードの中身（読み取ると出てくる http… の文字）。
    押すとそのお支払いのアプリが直接ひらくので、カメラでQRを写す必要がない
@@ -2033,7 +2036,7 @@ var BANK = { bank:"中國信託銀行", code:"822", number:"347540289303", holde
    （お店からの返信を待たない＝その場でお支払いに進める）。
    文はお店の決まりの1か所（お支払い案内文.py）から、このページを作る時に写している。
    ★金額の所は差し込み口のままなので、送る時に本当の合計へ差し替える。 */
-var PAYTEXT = {"linepay": "感謝您的訂購！應付金額如下😊\n\n【〔金額〕元】\n\n▼LINE Pay 付款連結\nhttps://bit.ly/TTLinePay\n\n①請點開上方連結，輸入應付金額完成付款\n\n②完成後，請傳送付款完成的截圖給我們", "jkopay": "感謝您的訂購！應付金額如下😊\n\n【〔金額〕元】\n\n▼街口支付 付款連結\nhttps://bit.ly/TTJkoPay\n\n①請點開上方連結，輸入應付金額完成付款\n\n②完成後，請傳送付款完成的截圖給我們", "bank": "感謝您的訂購！應付金額如下😊\n\n【〔金額〕元】\n\n▼匯款帳號\n中國信託銀行／銀行代號 822／帳號 347540289303\n\n①請將應付金額匯至上方帳戶\n\n②完成後，請傳送付款完成的截圖，或告知我們您匯款帳號的末五碼"};
+var PAYTEXT = {"linepay": "ご注文ありがとうございます！お支払い金額は次の通りです😊\n\n【〔金額〕元】\n\n▼LINE Payのお支払リンク\nhttps://bit.ly/TTLinePay\n\n①上のリンクを開き、お支払い金額をご入力のうえ、決済をお願いいたします\n\n②完了後、支払い完了のスクショを送ってください", "jkopay": "ご注文ありがとうございます！お支払い金額は次の通りです😊\n\n【〔金額〕元】\n\n▼街口支付のお支払リンク\nhttps://bit.ly/TTJkoPay\n\n①上のリンクを開き、お支払い金額をご入力のうえ、決済をお願いいたします\n\n②完了後、支払い完了のスクショを送ってください", "bank": "ご注文ありがとうございます！お支払い金額は次の通りです😊\n\n【〔金額〕元】\n\n▼お振込先\n中國信託銀行／銀行代號 822／口座番号 347540289303\n\n①上のお振込先に、お支払い金額をお振込みください\n\n②完了後、支払い完了のスクショ又は、お振込み口座番号の下5桁をお知らせください"};
 var PAYKANE = "〔金額〕";
 
 var PAYWAYS = [
@@ -4240,7 +4243,12 @@ function drawCode(){
   /* ★2026-12-02 まるちゃん：インスタ広告から入って最初に開いた画面は、白い札の中に
      「① コードをコピー → ② 蝦皮へ進み、お支払いの時に入力」だけを出す（上の説明の文・下のもう一度の段は出さない）。 */
   var adSimple = !!(IG_AD && IG_AD_LANDING && payStep === 6);
-  if (adSimple){
+  if (adSimple && !SHOPEE_CODE){
+    h = '<div class="igcard">'
+      + '<div class="igt">' + (isZH() ? '蝦皮限時特價・免輸入優惠碼' : '蝦皮の期間限定価格・コード入力は不要です') + '</div>'
+      + buyHtml
+      + '</div>';
+  } else if (adSimple){
     h = '<div class="igcard">'
       + '<div class="igt">' + (isZH() ? '① 複製優惠代碼' : '① 割引コードをコピー') + '</div>'
       + codeHtml
@@ -4248,7 +4256,7 @@ function drawCode(){
       + buyHtml
       + '</div>';
   }
-  if (IMG_SHOPEE_GUIDE && adSimple){
+  if (IMG_SHOPEE_GUIDE && adSimple && SHOPEE_CODE){
     h += '<div class="spgttl">' + Z('割引コードの入力方法') + '</div>'
        + '<ol class="spsteps">'
        + '<li>' + Z('蝦皮でNo.31を買い物かごに入れ、「去買單」を押す') + '</li>'
@@ -4257,7 +4265,7 @@ function drawCode(){
        + '</ol>'
        + '<img class="spguide" src="' + IMG_SHOPEE_GUIDE + '" alt="' + Z('割引コードの入力方法') + '">'
        + '<div class="spfrom">' + Z('蝦皮公式の案内より') + '</div>';
-  } else if (IMG_SHOPEE_GUIDE){
+  } else if (IMG_SHOPEE_GUIDE && SHOPEE_CODE){
     /* ★入れ方の説明（2026-09-13 まるちゃん）。値段は書き写さず、商品の値段（now）と
        割引額（SHOPEE_OFF）から出す＝蝦皮の値段＝会員価格＋割引額（2026-10-19から 990＋510＝1500元）。 */
     var spNm  = (curItem && curItem.nm) ? Z(curItem.nm) : '';
@@ -4323,7 +4331,7 @@ function drawAdHero(){
       '<div class="adh-nm">' + nm + '</div>'
     + '<div class="adh-badge">'
     +   '<div class="a1">' + (zh ? 'IG廣告限定好禮！' : 'IG広告限定プレゼント！') + '</div>'
-    +   '<div class="a2">' + (zh ? '蝦皮特別優惠代碼' : '蝦皮特別割引コード') + '</div>'
+    +   '<div class="a2">' + (SHOPEE_CODE ? (zh ? '蝦皮特別優惠代碼' : '蝦皮特別割引コード') : (zh ? '蝦皮限時特價' : '蝦皮の期間限定価格')) + '</div>'
     +   '<div class="a3">' + (zh ? ('折抵 <b>' + SHOPEE_OFF + '</b> 元') : ('<b>' + SHOPEE_OFF + '</b>元割引')) + '</div>'
     + '</div>'
     + (BOTTLE_T ? '<img class="adh-pic" src="' + BOTTLE_T + '" alt="">' : '')
@@ -4871,6 +4879,17 @@ function ttResumeSave(){
     IG_AD_LANDING = true;
     setStep(6);
     setTimeout(function(){ try{ fitAll(); }catch(e){} }, 50);
+    /* ★2026-12-03 まるちゃん「ほんの0.1秒だけ今のページをはさんだら記録とれる？広告変える必要なくない？」：
+       コードが無い時（蝦皮の値引きで990元）は、広告から来た人の記録（開いた）を送ってすぐ蝦皮の商品ページへ移る。
+       広告の行き先は今のまま（igch.html?ig=名札）。記録＝「蝦皮の購入ページへ進んだ」（位置3＝自動で移った）。
+       location.replace にしたので、蝦皮で「戻る」を押してもこのページに戻らずインスタへ戻る（行ったり来たりしない）。
+       移れなかった時のために、画面は「コード入力不要＋蝦皮へ」のまま残す。 */
+    if (!SHOPEE_CODE){
+      setTimeout(function(){
+        try { ttTrackReady(); ttSend('kshp.' + IG_AD_ITEM + '.3'); } catch(e){}
+        setTimeout(function(){ var u = shopeeUrl(); if (u) { try { location.replace(u); } catch(e){ location.href = u; } } }, 300);
+      }, 100);
+    }
     /* 始まりの映像を飛ばしたので、あとで「前へ戻る」でトップへ戻った時に映像を始める（1回だけ） */
     var _shI = show, filmStartedI = false;
     show = function(w){

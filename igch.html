@@ -15,6 +15,28 @@
 </head>
 <body>
 <script>
+/* ★2026-12-03 まるちゃん：広告から来た人は、記録を送ってすぐ蝦皮の商品ページへ（中身のページは読まない＝速い）。 */
+(function(){
+  var igm = /[?&]ig=([a-z0-9_]{1,20})(&|$)/.exec(location.search);
+  if (!igm) return;
+  window.__ttExt = true;
+  var dbg = /[?&]ttdebug=1/.test(location.search);
+  if (!dbg){
+    try{
+      var v = '';
+      try{ v = localStorage.getItem('tt_sub') || localStorage.getItem('tt_vid') || '';
+           if (!v){ v = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem('tt_vid', v); } }catch(e){ v = 'dnostore'; }
+      var base = 'https://script.google.com/macros/s/AKfycbzSxho3e4CHyAuoymGlzcVwGnLshGoCg53zY18laLrHMq5Cun_pBv8XgRsNxKMDxlKwUA/exec?action=hit&who=shopv&role=' + encodeURIComponent('zh.igad_' + igm[1])
+               + '&device=' + encodeURIComponent(v) + '&view=';
+      ['open', 'i_jojoba_no31', 'kshp.jojoba_no31.3'].forEach(function(ev){
+        try{ fetch(base + encodeURIComponent(ev), { mode:'no-cors', cache:'no-store', keepalive:true }).catch(function(){}); }catch(e){}
+      });
+    }catch(e){}
+  }
+  location.replace('https://shopee.tw/%E8%8D%B7%E8%8D%B7%E8%8A%AD%E7%B2%BE%E8%8F%AF+No.31-i.135867224.55217718557');
+})();
+</script>
+<script>
 /* ★2026-09-17 まるちゃん「URLの隣に×が出て誤って閉じる」。
    LINEの中で開かれた時は、LINEの外（スマホのふつうのブラウザ）で開き直してもらう印を付けて読み直す。
    短いリンク（x.gd）は飛び先を変えられないので、印はここで付ける。
@@ -39,7 +61,7 @@
    こうすると、スマホに古い画面が残っていても必ず新しい画面が出る。 */
 (function(){
   if (window.__ttExt) return;
-  var here = '20261203091049';
+  var here = '20261203091600';
   /* ★2026-09-18：専用ページ（LIFF）から来た時は、住所の後ろ（?以降・#以降）をそのまま持って移る。
      LINEがログインの証をそこに付けて来るので、捨てると中身のページがログインをやり直し、
      「ログイン→入口→中身→ログイン…」と0.5秒ごとに回り続けた（まるちゃんのスマホで発生）。 */
@@ -67,6 +89,6 @@
   setTimeout(function(){ once(here); }, 4000);
 })();
 </script>
-<noscript><a href="pagech-20261203091049.html">開く</a></noscript>
+<noscript><a href="pagech-20261203091600.html">開く</a></noscript>
 </body>
 </html>
