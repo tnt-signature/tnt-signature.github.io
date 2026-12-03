@@ -31,8 +31,13 @@
   window.__ttExt = true;
   var box = document.getElementById('igf'); box.style.display = 'block';
   var go = document.getElementById('igfgo');
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   if (/Android/i.test(navigator.userAgent || '')) go.href = 'intent://shopee.tw/product/135867224/55217718557#Intent;scheme=https;package=com.shopee.tw;S.browser_fallback_url=https%3A%2F%2Fshopee.tw%2F%25E8%258D%25B7%25E8%258D%25B7%25E8%258A%25AD%25E7%25B2%25BE%25E8%258F%25AF%2BNo.31-i.135867224.55217718557;end';
-  else if (/iPhone|iPad|iPod/i.test(navigator.userAgent || '')) go.href = 'https://shopee.tw/universal-link/product/135867224/55217718557?smtt=9&deep_and_deferred=1';
+  else if (isIOS) {
+    go.href = 'shopeetw://reactPath?navigate_url=https%3A%2F%2Fshopee.tw%2Fproduct%2F135867224%2F55217718557&path=shopee%2FTRANSFER_PAGE&tab=buy&use_deeplink=1&version=1';
+    go.textContent = '蝦皮のアプリで購入する';
+    var nt = box.querySelector('.nt'); if (nt) nt.innerHTML = 'ボタンを押した後に「『蝦皮購物』で開きますか？」と出たら、「開く」を押してください。<br>蝦皮のアプリが無い方は、App Storeへ移ります。';
+  }
   var dbg = /[?&]ttdebug=1/.test(location.search), base = '';
   try{
     var v = '';
@@ -50,6 +55,20 @@
   /* ★2026-12-03 2回目：送り方を変えても、別々の4つ（開いた・商品・画面・蝦皮へ進んだ）のうちいくつかが、蝦皮のアプリへ
      切り替わる瞬間に落ちていた（12:29の人）。→ 1つにまとめて送る（igj.商品）。ショップ履歴が4つに戻して数える。 */
   go.addEventListener('click', function(){ send('kshp.jojoba_no31.3'); });
+  if (isIOS) {
+    /* iPhone＝自動では移らない。入口を見たことだけ送り（igv＝開いた・商品・画面）、押したら上の kshp（蝦皮へ進んだ）が送られる。
+       押した後、アプリが開かずに画面が残っていたら3秒後に「アプリで開く」ページ（→App Store）へ。小窓が出て画面から離れたら移らない。 */
+    send('igv.jojoba_no31.ios');
+    var left = false;
+    window.addEventListener('blur', function(){ left = true; });
+    window.addEventListener('pagehide', function(){ left = true; });
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) left = true; });
+    go.addEventListener('click', function(){
+      left = false;
+      setTimeout(function(){ if (!left && !document.hidden) location.href = 'https://shopee.tw/universal-link/product/135867224/55217718557?smtt=9&deep_and_deferred=1'; }, 3000);
+    });
+    return;
+  }
   /* ★2026-12-03 まるちゃん「自動にして公開」：まるちゃんのスマホで、インスタの中から自動で移っても蝦皮のアプリが開いた
      （test-auto.html で確認）。記録を送って、すぐ自動で蝦皮へ移る（Android はアプリ指名・iPhone は https）。
      移れなかった時のために、この1枚（ボタン）はそのまま残す。 */
@@ -84,7 +103,7 @@
    こうすると、スマホに古い画面が残っていても必ず新しい画面が出る。 */
 (function(){
   if (window.__ttExt) return;
-  var here = '20261203201251';
+  var here = '20261203213105';
   /* ★2026-09-18：専用ページ（LIFF）から来た時は、住所の後ろ（?以降・#以降）をそのまま持って移る。
      LINEがログインの証をそこに付けて来るので、捨てると中身のページがログインをやり直し、
      「ログイン→入口→中身→ログイン…」と0.5秒ごとに回り続けた（まるちゃんのスマホで発生）。 */
@@ -112,6 +131,6 @@
   setTimeout(function(){ once(here); }, 4000);
 })();
 </script>
-<noscript><a href="page-20261203201251.html">開く</a></noscript>
+<noscript><a href="page-20261203213105.html">開く</a></noscript>
 </body>
 </html>
