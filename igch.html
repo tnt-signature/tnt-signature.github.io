@@ -32,6 +32,7 @@
   var box = document.getElementById('igf'); box.style.display = 'block';
   var go = document.getElementById('igfgo');
   if (/Android/i.test(navigator.userAgent || '')) go.href = 'intent://shopee.tw/product/135867224/55217718557#Intent;scheme=https;package=com.shopee.tw;S.browser_fallback_url=https%3A%2F%2Fshopee.tw%2F%25E8%258D%25B7%25E8%258D%25B7%25E8%258A%25AD%25E7%25B2%25BE%25E8%258F%25AF%2BNo.31-i.135867224.55217718557;end';
+  else if (/iPhone|iPad|iPod/i.test(navigator.userAgent || '')) go.href = 'https://shopee.tw/universal-link/product/135867224/55217718557?smtt=9&deep_and_deferred=1';
   var dbg = /[?&]ttdebug=1/.test(location.search), base = '';
   try{
     var v = '';
@@ -81,7 +82,7 @@
    こうすると、スマホに古い画面が残っていても必ず新しい画面が出る。 */
 (function(){
   if (window.__ttExt) return;
-  var here = '20261203125537';
+  var here = '20261203200551';
   /* ★2026-09-18：専用ページ（LIFF）から来た時は、住所の後ろ（?以降・#以降）をそのまま持って移る。
      LINEがログインの証をそこに付けて来るので、捨てると中身のページがログインをやり直し、
      「ログイン→入口→中身→ログイン…」と0.5秒ごとに回り続けた（まるちゃんのスマホで発生）。 */
@@ -109,6 +110,6 @@
   setTimeout(function(){ once(here); }, 4000);
 })();
 </script>
-<noscript><a href="pagech-20261203125537.html">開く</a></noscript>
+<noscript><a href="pagech-20261203200551.html">開く</a></noscript>
 </body>
 </html>
