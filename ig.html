@@ -43,6 +43,11 @@
   function send(ev){ if (dbg || !base) return; try{ fetch(base + encodeURIComponent(ev), { mode:'no-cors', cache:'no-store', keepalive:true }).catch(function(){}); }catch(e){} }
   ['open', 'i_jojoba_no31', 's6'].forEach(send);
   go.addEventListener('click', function(){ send('kshp.jojoba_no31.3'); });
+  /* ★2026-12-03 まるちゃん「自動にして公開」：まるちゃんのスマホで、インスタの中から自動で移っても蝦皮のアプリが開いた
+     （test-auto.html で確認）。記録を送って、すぐ自動で蝦皮へ移る（Android はアプリ指名・iPhone は https）。
+     移れなかった時のために、この1枚（ボタン）はそのまま残す。 */
+  send('kshp.jojoba_no31.3');
+  setTimeout(function(){ try { location.replace(go.href); } catch(e){ location.href = go.href; } }, 50);
 })();
 </script>
 <script>
@@ -70,7 +75,7 @@
    こうすると、スマホに古い画面が残っていても必ず新しい画面が出る。 */
 (function(){
   if (window.__ttExt) return;
-  var here = '20261203092025';
+  var here = '20261203094307';
   /* ★2026-09-18：専用ページ（LIFF）から来た時は、住所の後ろ（?以降・#以降）をそのまま持って移る。
      LINEがログインの証をそこに付けて来るので、捨てると中身のページがログインをやり直し、
      「ログイン→入口→中身→ログイン…」と0.5秒ごとに回り続けた（まるちゃんのスマホで発生）。 */
@@ -98,6 +103,6 @@
   setTimeout(function(){ once(here); }, 4000);
 })();
 </script>
-<noscript><a href="page-20261203092025.html">開く</a></noscript>
+<noscript><a href="page-20261203094307.html">開く</a></noscript>
 </body>
 </html>
