@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>test</title>
+<style>body{margin:0;background:#123f4b;color:#fff;font-family:sans-serif;text-align:center;padding:40px 16px}</style></head>
+<body><p>自動で蝦皮へ移るテスト（ボタンなし）</p><p id="m"></p>
+<script>
+/* ★2026-12-03 まるちゃんの試し用（広告とは無関係・記録も送らない）。ボタンを押さずに自動で蝦皮へ移った時、アプリが開くかを見る。
+   Android＝アプリを指名する形（intent）で自動で移る。iPhone＝蝦皮の商品ページ（https）へ自動で移る。 */
+(function(){
+  var web = 'https://shopee.tw/%E8%8D%B7%E8%8D%B7%E8%8A%AD%E7%B2%BE%E8%8F%AF+No.31-i.135867224.55217718557';
+  var and = 'intent://shopee.tw/product/135867224/55217718557#Intent;scheme=https;package=com.shopee.tw;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  var a = /Android/i.test(navigator.userAgent || '');
+  document.getElementById('m').textContent = a ? 'Android：アプリ指名で移動中…' : 'iPhone：蝦皮のページへ移動中…';
+  setTimeout(function(){ location.replace(a ? and : web); }, 50);
+})();
+</script></body></html>
