@@ -67,6 +67,21 @@
       left = false;
       setTimeout(function(){ if (!left && !document.hidden) location.href = 'https://shopee.tw/universal-link/product/135867224/55217718557?smtt=9&deep_and_deferred=1'; }, 3000);
     });
+    /* ★2026-12-03 22時 まるちゃん「足して」：入口に何秒とどまったか。商品ページと同じ 3・5・10・20秒 の所で、
+       前回からの増えた秒数を「t商品.6.秒」で送る（ショップ履歴が足して、その来店の「蝦皮の割引コード」の画面の秒数になる）。
+       画面が隠れている間（ボタンでアプリへ移った後など）は送らない。 */
+    var marks = [3, 5, 10, 20], sentSec = 0, shown = 0, lastT = Date.now();
+    var tick = setInterval(function(){
+      var now = Date.now();
+      if (!document.hidden) shown += now - lastT;
+      lastT = now;
+      var sec = Math.floor(shown / 1000);
+      if (marks.length && sec >= marks[0]){
+        while (marks.length && sec >= marks[0]) marks.shift();
+        send('tjojoba_no31.6.' + (sec - sentSec)); sentSec = sec;
+      }
+      if (!marks.length) clearInterval(tick);
+    }, 500);
     return;
   }
   /* ★2026-12-03 まるちゃん「自動にして公開」：まるちゃんのスマホで、インスタの中から自動で移っても蝦皮のアプリが開いた
@@ -103,7 +118,7 @@
    こうすると、スマホに古い画面が残っていても必ず新しい画面が出る。 */
 (function(){
   if (window.__ttExt) return;
-  var here = '20261203213105';
+  var here = '20261203215742';
   /* ★2026-09-18：専用ページ（LIFF）から来た時は、住所の後ろ（?以降・#以降）をそのまま持って移る。
      LINEがログインの証をそこに付けて来るので、捨てると中身のページがログインをやり直し、
      「ログイン→入口→中身→ログイン…」と0.5秒ごとに回り続けた（まるちゃんのスマホで発生）。 */
@@ -131,6 +146,6 @@
   setTimeout(function(){ once(here); }, 4000);
 })();
 </script>
-<noscript><a href="pagech-20261203213105.html">開く</a></noscript>
+<noscript><a href="pagech-20261203215742.html">開く</a></noscript>
 </body>
 </html>
