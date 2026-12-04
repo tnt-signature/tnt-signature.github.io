@@ -44,10 +44,22 @@
   /* ★2026-12-03 23時 まるちゃん「①②両方」：ボタン式（21:31〜）はiPhoneの6人全員が押さずに離れた（「詐欺だと思われる」）。
      → iPhoneも自動で移す形に戻す（行き先＝蝦皮の「アプリで開く」ページ・20:05〜21:31と同じ）。ボタン式の部品は下に残してあるが使わない。 */
   else if (isIOS) go.href = 'https://shopee.tw/universal-link/product/135867224/55217718557?smtt=9&deep_and_deferred=1';
+  /* ★2026-12-05 まるちゃん「足して」：インスタの確認の窓で「開く（はい）」と「キャンセル（いいえ）」のどちらを押したかを知るため、
+     目に見えない記録を足す（見た目・動きは変えない）。秒は入口を開いてからの秒数。
+       kigx.秒＝画面から離れた（インスタの外へ出た＝「開く」を押した可能性が高い）
+       kigc  ＝4秒たっても残っていた＝ボタンの画面を出した（「キャンセル」を押した・または窓が出なかった）
+       kigr.秒＝離れた後にインスタへ戻ってきた
+       kigq.秒＝ページを閉じた
+     ボタンの画面でボタンを押した時は今までどおり kshp.商品.3 が届く。読む側＝ショップ履歴.py の _click。 */
   if (igExt) {
-    var left = false;
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) left = true; });
-    setTimeout(function(){ if (!left && !document.hidden) box.style.display = 'block'; }, 4000);
+    var left = false, back = false, t0 = Date.now();
+    var secs = function(){ return Math.round((Date.now() - t0) / 1000); };
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { if (!left) { left = true; send('kigx.' + secs()); } }
+      else if (left && !back) { back = true; send('kigr.' + secs()); }
+    });
+    window.addEventListener('pagehide', function(){ send('kigq.' + secs()); });
+    setTimeout(function(){ if (!left && !document.hidden) { box.style.display = 'block'; send('kigc'); } }, 4000);
   }
   var dbg = /[?&]ttdebug=1/.test(location.search), base = '';
   try{
