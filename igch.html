@@ -40,7 +40,7 @@
   var igExt = isIOS && /Instagram/i.test(navigator.userAgent || '') && /^twf/.test(igm[1]);
   if (igExt) box.style.display = 'none';
   if (/Android/i.test(navigator.userAgent || '')) go.href = 'intent://shopee.tw/product/135867224/55217718557#Intent;scheme=https;package=com.shopee.tw;S.browser_fallback_url=https%3A%2F%2Fshopee.tw%2F%25E8%258D%25B7%25E8%258D%25B7%25E8%258A%25AD%25E7%25B2%25BE%25E8%258F%25AF%2BNo.31-i.135867224.55217718557;end';
-  else if (igExt) go.href = 'instagram://extbrowser/?url=https%3A%2F%2Fshopee.tw%2Fproduct%2F135867224%2F55217718557';
+  else if (igExt) go.href = 'instagram://extbrowser/?url=https%3A%2F%2Fshopee.tw%2Funiversal-link%2Fproduct%2F135867224%2F55217718557%3Fdeep_and_web%3D1%26smtt%3D9%26utm_campaign%3Ds135867224_ss_tw_ig02_no31-ig-iphone%26utm_medium%3Dseller%26utm_source%3Dinstagram';
   /* ★2026-12-03 23時 まるちゃん「①②両方」：ボタン式（21:31〜）はiPhoneの6人全員が押さずに離れた（「詐欺だと思われる」）。
      → iPhoneも自動で移す形に戻す（行き先＝蝦皮の「アプリで開く」ページ・20:05〜21:31と同じ）。ボタン式の部品は下に残してあるが使わない。 */
   else if (isIOS) go.href = 'https://shopee.tw/universal-link/product/135867224/55217718557?smtt=9&deep_and_deferred=1';
